@@ -35,6 +35,17 @@ Keys: Text, Recherchiert, Gegliedert, Geprüft, Vorgeschlagen, Gebaut, Übersetz
 
 Draft the sentences from `pruefpunkte.md` and the commit messages of the edition, nothing else. Show them to Lars with the block the script prints. Only sentences he confirmed go into the file. Names of people who gave feedback appear only with their yes.
 
+## The page of the edition
+
+Since decision 0041 the block links to a public page of the edition in `offenlegung/` of this repository, because the editions themselves are private. `seite.py` writes it from the same traces: the block, the commits with who did the work, the gates with their verdict (never Lars's words at a gate), and, only where Lars said yes for that edition, his own note and the proposals of a read-through, word for word.
+
+```sh
+python3 skills/offenlegung/seite.py <edition folder> [--notiz <file>] [--durchsicht]
+python3 skills/offenlegung/seite.py <edition folder> --en [--notiz <file>] [--durchsicht]
+```
+
+Ask Lars per edition what the page may show, and read every file that goes in word for word before it is written. Write the page before the block: `offenlegung.R` links to the page when the file exists and to `disclosure.md` otherwise. The page must be on `main` of this repository before the mail goes out, or the link leads nowhere. Write it again after the send, so the last commits are on it.
+
 ## Write
 
 After his yes:

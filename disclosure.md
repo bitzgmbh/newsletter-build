@@ -13,7 +13,7 @@ Claude-assisted commits can carry more trailers:
 
 ## The block in each edition
 
-Every edition of the newsletter ends with a block called "Offengelegt". It says who wrote the text, what Claude Code did (researched, outlined, checked, proposed, built, translated), which model it was, and who gave feedback before the send. The [offenlegung](skills/offenlegung/) skill builds the block from the commits of that edition and from sentences I confirm, so it does not come from memory (decision [0040](decisions/0040-offengelegt-in-saetzen.md)). The editions themselves live in a private repository, because drafts and data sit next to them.
+Every edition of the newsletter ends with a block called "Offengelegt". It says who wrote the text, what Claude Code did (researched, outlined, checked, proposed, built, translated), which model it was, and who gave feedback before the send. The [offenlegung](skills/offenlegung/) skill builds the block from the commits of that edition and from sentences I confirm, so it does not come from memory (decision [0040](decisions/0040-offengelegt-in-saetzen.md)). The editions themselves live in a private repository, because drafts and data sit next to them. Since the edition of 10 December 2026 each edition has a page in [offenlegung/](offenlegung/) that shows the traces behind its block: the commits with who did the work, my verdict at each gate and, where I chose to show them, my own note and the proposals Claude Code made (decision [0041](decisions/0041-seite-pro-ausgabe.md)).
 
 The ideas, the decisions and the final yes on every edition are mine.
 

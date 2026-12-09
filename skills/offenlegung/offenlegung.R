@@ -1,8 +1,9 @@
 # Build the block "Offengelegt" of an edition from its traces: the commits of
 # the edition folder, their trailers (Assisted-by, Human-authored), the files
 # each stage left behind, and the confirmed sentences in offenlegung.md.
-# Decisions 0017 and 0040. The block says in plain words who wrote the text,
-# what Claude Code did, who decided, and links to disclosure.md.
+# Decisions 0017, 0040 and 0041. The block says in plain words who wrote the
+# text, what Claude Code did, who decided, and links to the page of the
+# edition (offenlegung/<edition>.md, from seite.py) or to disclosure.md.
 #
 # Usage: Rscript skills/offenlegung/offenlegung.R <edition folder> [--en] [--schreiben]
 # Prints the block. With --schreiben it also writes the block into index.qmd
@@ -22,7 +23,14 @@ if (length(args) < 1) stop("Usage: offenlegung.R <edition folder> [--en] [--schr
 folder <- normalizePath(args[1], mustWork = TRUE)
 schreiben <- "--schreiben" %in% args
 en <- "--en" %in% args
-link <- "https://github.com/bitzgmbh/newsletter-build/blob/main/disclosure.md"
+# The link of the block (decision 0041): the page of this edition in offenlegung/
+# of this repository, written by seite.py, where it exists; otherwise disclosure.md.
+base <- "https://github.com/bitzgmbh/newsletter-build/blob/main/"
+script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
+repo <- if (length(script)) dirname(dirname(dirname(normalizePath(script)))) else getwd()
+page <- paste0("offenlegung/", basename(folder), if (en) "-en" else "", ".md")
+has_page <- file.exists(file.path(repo, page))
+link <- paste0(base, if (has_page) page else "disclosure.md")
 
 git <- function(...) {
   out <- suppressWarnings(system2("git", c("-C", shQuote(folder), ...), stdout = TRUE, stderr = FALSE))
@@ -99,7 +107,8 @@ W <- if (en) list(
   ueb_edit = "this English version, which I read through and changed.",
   posts = "drafts of the posts about this issue.",
   schluss = "The ideas, the decisions and the final yes are mine.",
-  linktext = "This is how I record the use of AI"
+  linktext = "This is how I record the use of AI",
+  linktext_page = "This is how this edition was made"
 ) else list(
   und = "und", modell = c("Modell", "Modelle"),
   hand = "Diese Ausgabe ist ganz von Hand entstanden, ohne KI.",
@@ -121,7 +130,8 @@ W <- if (en) list(
   ueb_edit = "die englische Fassung, von mir durchgesehen und geändert.",
   posts = "Entwürfe für die Posts zur Ausgabe.",
   schluss = "Die Ideen, die Entscheidungen und das letzte Ja sind von mir.",
-  linktext = "So halte ich den Einsatz von KI fest"
+  linktext = "So halte ich den Einsatz von KI fest",
+  linktext_page = "So ist diese Ausgabe entstanden"
 )
 
 # Confirmed sentences next to the edition.
@@ -142,7 +152,7 @@ if (has(notes_file)) {
 note <- function(k, default = NULL) if (k %in% names(notes)) notes[[k]] else default
 
 all_models <- models(commits)
-closing <- paste(c(note("rueckmeldung"), W$schluss, paste0("[", W$linktext, "](", link, ").")), collapse = " ")
+closing <- paste(c(note("rueckmeldung"), W$schluss, paste0("[", if (has_page) W$linktext_page else W$linktext, "](", link, ").")), collapse = " ")
 
 if (length(all_models) == 0) {
   block <- c(paste(c(note("text"), W$hand), collapse = " "), "", closing)

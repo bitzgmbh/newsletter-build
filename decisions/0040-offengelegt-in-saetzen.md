@@ -7,4 +7,5 @@
 - Anlass: Durchsicht der Ausgabe 2026-11-12-wie-lernt-man-r-am-besten, Issue 6. Der Block dieser Ausgabe entstand am 12. November zuerst als Ausnahme von 0017 von Hand und kommt jetzt wortgleich aus dem Skript.
 - Offen: ob die Namen der Personen, die Rückmeldung geben, im Block stehen (nur mit ihrem Ja); eine deutsche Seite zur Offenlegung, sobald der Newsletter eine eigene Website hat (0022, 0023).
 - Ändert: 0017 (Stichworte pro Stufe), 0031 (Länge des Blocks: etwa 80 bis 100 Wörter statt 50).
+- Geändert durch: 0041 (der Link des Blocks führt auf eine Seite pro Ausgabe).
 - Datum: 2026-11-12
