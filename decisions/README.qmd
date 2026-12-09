@@ -52,6 +52,7 @@ format:
 - [0038 Ideen: ein eigener Eingang, eine Schreibwerkstatt im Terminal, die App zeigt den Vorrat](0038-ideen.md)
 - [0039 Die Marke kommt als Kopie ins private Repository, Grafiken und Website lesen sie](0039-marke-als-kopie.md)
 - [0040 Offengelegt in Sätzen, mit bestätigten Sätzen und einem Link](0040-offengelegt-in-saetzen.md)
+- [0041 Eine öffentliche Seite pro Ausgabe zur Offenlegung](0041-seite-pro-ausgabe.md)
 
 ## Open
 
