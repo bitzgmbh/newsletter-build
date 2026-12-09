@@ -51,6 +51,16 @@ Write `verbreitung.qmd` into the edition folder and render it to `verbreitung.md
   - the proposed day and time: LinkedIn the morning after the send, Bluesky and Mastodon on the day of the send. Lars decides.
   - the link with its parameter.
 
+## Hand over, after Lars's yes
+
+Once Lars has said yes to a post (the steps come from the linkedin-post skill of the openwashdata newsletter, taken over on 9 December 2026):
+
+- Put the text on the clipboard with `pbcopy`, one line per paragraph and an empty line between paragraphs. When the link stands in the post, it is on the clipboard with it.
+- Reveal the image in Finder (`open -R <edition folder>/verbreitung-linkedin.png`), so Lars can drag it into the post.
+- Offer a to-do for the day he posts or schedules, unless he does it right away.
+
+Lars may schedule a post in LinkedIn. A scheduled post cannot carry a first comment, so the link then stands as the last line of the post, with its parameter. The link to the archive page works from the moment the mail is sent, so the post is scheduled for a time after the send.
+
 ## The image for a post
 
 A post can carry the chart of the edition. In the mail the chart leans on the text around it; in a feed it stands alone. So the image for a post is its own figure:
